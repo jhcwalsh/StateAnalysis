@@ -1,6 +1,6 @@
 # States — status
 
-*2026-10-06. Live at https://states.lazyeconomist.com; source github.com/jhcwalsh/StateAnalysis.*
+*2026-10-13. Live at https://states.lazyeconomist.com; source github.com/jhcwalsh/StateAnalysis.*
 
 ## Done
 
@@ -88,9 +88,9 @@
   vintages, no refusals or failures; PPIFGS/PPIFCG renamed in 199; CLAIMSx dropped by the neighbour
   check in 2 and HWI in 1; HWI absent from 186 vintages, DPCERA3M086SBEA from 53, USTPU from 46.
 
-- **Figures on the site palette; doc figures redrawn at start** (2026-10-06). `regime_v2/regime_v2/theme.py` holds the palette and rcParams for every saved PNG (`themed` decorator on all nineteen figure functions), `site_theme.py` re-exports it; regime colours unchanged, DejaVu Sans kept. `publish.redraw_doc_figures` + `scripts/redraw_doc_figures.py` + the entrypoint's else branch refresh the doc figures without an engine run.
+- **Figures on the site palette; doc figures redrawn at start** (2026-10-06). `regime_v2/regime_v2/theme.py` holds the palette and rcParams for every saved PNG (`themed` decorator on all nineteen figure functions), `site_theme.py` re-exports it; regime colours unchanged, DejaVu Sans kept. `publish.redraw_doc_figures` + `scripts/redraw_doc_figures.py` + the entrypoint's else branch refresh the doc figures without an engine run. Deployed 2026-10-13 and checked against the PNGs the live site serves: cream ground on every saved figure, transparent inline charts, no white left, heat map ground-to-accent. That check found legends printing straight over the regime strips' bars (the theme had turned the legend frame off); `theme.py` now gives every legend a borderless 90% cream frame, pinned by `test_legends_mask_the_data_behind_them`.
 
-Everything above except the 2026-10-06 figure-theme bullet is merged (`d926912`), pushed, deployed and live on the Mini: archive built on the
+Everything above is merged (`d926912`; figure theme `64bf1e8`), pushed, deployed and live on the Mini: archive built on the
 volume (325 files, 297 MB, 1999-08..2026-08), manual refresh with `--vintage-archive` exited 0, and
 the three deploy checks passed (agreement 0.787; the rt backtest's window starts 2010-01 like the
 main one; its label window ends at the run's `asof`, 2026-07). Engine suite 263 passed 1 skipped,
@@ -98,7 +98,11 @@ root suite 37. The daily LaunchAgent already passes the archive on both invocati
 
 ## Next steps, in order
 
-1. **Nothing queued.** The next event is the 2026-10 vintage in early November, handled by the daily job.
+1. **Deploy the legend-frame fix** (`deploy states`). A restart redraws only the doc figures; the
+   overlapping legends are in engine figures 2, 7 and 12, which change at the next engine run. To see
+   them now rather than in November: `VINTAGE=2026-09 ~/apps/states/scripts/refresh_states.sh` on the Mini.
+2. The 2026-10 vintage in early November, handled by the daily job.
+3. Optional: fig 12's x-axis starts in 1957 though its data starts in 1999 (NBER shading sets the range).
 
 ## Decided
 

@@ -27,7 +27,9 @@ _RC_SHARED = {
     "axes.facecolor": "none", "text.color": INK, "axes.titlecolor": INK,
     "axes.labelcolor": INK_SOFT, "axes.titlesize": 10, "axes.edgecolor": RULE, "axes.spines.top": False,
     "axes.spines.right": False, "xtick.color": INK_FAINT, "ytick.color": INK_FAINT, "xtick.labelsize": 9,
-    "ytick.labelsize": 9, "legend.labelcolor": INK, "legend.frameon": False, "legend.fontsize": 8,
+    "ytick.labelsize": 9, "legend.labelcolor": INK, "legend.fontsize": 8,
+    # A filled, borderless frame: without it legends print straight over the regime strips' bars.
+    "legend.frameon": True, "legend.facecolor": BG, "legend.framealpha": 0.9, "legend.edgecolor": "none",
     "grid.color": RULE, "grid.alpha": 0.9, "grid.linewidth": 0.6, "savefig.edgecolor": "none",
 }
 # Saved PNGs: an explicit cream ground, because the files are also downloaded and viewed alone.

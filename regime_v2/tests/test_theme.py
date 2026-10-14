@@ -17,6 +17,15 @@ def test_tokens_match_the_streamlit_theme_file():
     assert cfg["borderColor"] == theme.RULE
 
 
+def test_legends_mask_the_data_behind_them():
+    # Without a filled frame a legend in a regime strip prints straight over the bars.
+    for rc in (theme.RC, theme.RC_INLINE):
+        assert rc["legend.frameon"] is True
+        assert rc["legend.facecolor"] == theme.BG
+        assert rc["legend.framealpha"] >= 0.85
+        assert rc["legend.edgecolor"] == "none"
+
+
 def test_rc_dicts_differ_only_in_the_ground():
     assert theme.RC["figure.facecolor"] == theme.BG
     assert theme.RC["savefig.facecolor"] == theme.BG
