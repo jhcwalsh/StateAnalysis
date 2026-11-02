@@ -208,7 +208,7 @@ def _freshness() -> str:
     parts.append(f"{run['vintage'].replace('fredmd_', '').replace('.csv', '')} is the newest FRED-MD vintage "
                  f"published, and this run reads through {run['asof'][:7]} — that is what sets the month above, "
                  f"not the refresh schedule")
-    return " · ".join(parts[:2]) + " — " + parts[-1] + "."
+    return " · ".join(parts[:-1]) + " — " + parts[-1] + "."
 
 
 st.caption(_freshness())

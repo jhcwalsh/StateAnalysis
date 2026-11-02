@@ -26,6 +26,7 @@ Newest first. The project's running status lives in `status.md`; these are per-s
 
 **Next**
 - `deploy states`, then `VINTAGE=2026-09 ~/apps/states/scripts/refresh_states.sh` on the Mini.
+- Also fixed: the "Last run" caption printed its vintage sentence twice when there was no last-check record (`app.py` `_freshness`).
 
 ## 2026-10-13 — Figure theme checked live; legend frames back on
 
