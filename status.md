@@ -106,6 +106,10 @@ root suite 37. The daily LaunchAgent already passes the archive on both invocati
 
 ## Decided
 
+- **Inflation gap is the annual rate against its 20-year average** (2026-10-31). `smooth_inflation=12`
+  (growth stays at 3). The GFC walk-forward threshold was lowered to 0.7 because Sep–Oct 2008 read
+  Stagflation on year-on-year CPI. Spec D4 and §8 record the measured costs.
+
 - **Non-NBER Contraction stays a documented known failure** (2026-09-23). Contraction is a sign
   pair, not a recession call; changing the model to hit an NBER target would tune to the test. The
   0.10 threshold and its known-failure note stand as decided in spec §9 Q8.

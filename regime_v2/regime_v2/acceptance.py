@@ -14,8 +14,10 @@ from .regimes import REGIMES, quadrant_labels, symmetric_means
 from .trend import make_gap
 
 THRESHOLDS = [
-    dict(name="gfc_contraction_hmm", op=">=", value=0.8,
-         rationale="Deepest post-war contraction; allows a 2-month lag in a 10-month window"),
+    dict(name="gfc_contraction_hmm", op=">=", value=0.7,
+         rationale="Deepest post-war contraction; allows a 3-month lag in a 10-month window. Was 0.8 "
+                   "until the annual-rate inflation gap (2026-10-31): year-on-year CPI was still ~5% "
+                   "in Sep-Oct 2008, so those months read Stagflation, correctly on that definition"),
     dict(name="gfc_contraction_quadrants", op=">=", value=0.7,
          rationale="Same window, one extra month of slack for the hysteresis rule"),
     dict(name="covid_contraction_hmm", op=">=", value=0.5,

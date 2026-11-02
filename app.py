@@ -158,7 +158,9 @@ with a1:
         f"- Inflation gap **{cur['inflation_gap']:+.2f}** — {_trigger(cur['inflation_gap'], sign_p.iloc[-1], 'inflation')}\n"
         f"- Factor levels behind those gaps: growth **{lab.loc[ASOF, 'growth_factor']:+.2f}**, inflation "
         f"**{lab.loc[ASOF, 'inflation_factor']:+.2f}** — a gap is the level less its trailing "
-        f"{S['params']['window']}-month one-sided trend, {S['params']['smooth']}-month smoothed\n"
+        f"{S['params']['window']}-month one-sided trend; growth is {S['params']['smooth']}-month smoothed, "
+        f"inflation {S['params'].get('smooth_inflation', S['params']['smooth'])}-month"
+        f"{' (the annual rate)' if S['params'].get('smooth_inflation') == 12 else ''}\n"
         f"- {quad_pub.index[-2]:%Y-%m} read **{quad_pub.iloc[-2]}**, which is the side a held sign carries forward\n"
         f"- Vintage {run['vintage']} at a {S['params']['publication_lag_months']}-month publication lag: the "
         f"{cur['month']} label is actable from **{lab.loc[ASOF, 'available_at']:%Y-%m}**")

@@ -234,6 +234,9 @@ def numbers(pub) -> dict[str, str]:
 
     # -- params.* -------------------------------------------------------------
     out["params.window"] = _trim(params.get("window"))
+    out["params.smooth"] = _trim(params.get("smooth"))
+    # runs before 2026-10-31 smoothed both gaps the same and carry no smooth_inflation
+    out["params.smooth_inflation"] = _trim(params.get("smooth_inflation", params.get("smooth")))
     out["params.theta"] = f"{float(params['theta']):.2f}" if "theta" in params else _NA
     out["params.persistence"] = _trim(params.get("persistence"))
     out["params.eps"] = _trim(params.get("eps"))

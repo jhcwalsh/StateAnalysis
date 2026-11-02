@@ -116,8 +116,9 @@ $d = \sum_j \dfrac{l_j \mu_j}{s_j}$
 
 is added to it, where $\mu_j$ and $s_j$ are the estimation-row mean and standard deviation of series
 $j$, and the sum is then scaled by its own estimation-row standard deviation. The reason is what
-happens next: the inflation factor is a rate, and the gap is built on its cumulative sum — a
-partial-sum diffusion index, an inflation *level*.
+happens next: the price series enter as second differences of logs, so the inflation factor is the
+monthly *change* in inflation, and the gap is built on its cumulative sum — a partial-sum diffusion
+index that tracks the monthly inflation *rate*.
 Demeaning on the estimation sample would turn that sample's mean into a drift in the level, which the
 trailing-mean trend converts into a constant offset in the gap. Because the estimation sample
 grows month by month in the walk-forward path, that offset would be sample-dependent: it was traced
@@ -143,10 +144,17 @@ at $t$. They are excluded from the labeling path entirely (decision D5). Hamilto
 case against the HP filter; Orphanides and van Norden (2002) show that endpoint estimates from
 two-sided filters revise enough to reverse their own sign.
 
-The gap used here is one-sided by construction. For a series $y$ the engine takes a three-month
-moving average and subtracts its trailing mean over a window of {{params.window}} months:
+The gap used here is one-sided by construction. For a series $y$ the engine takes a moving average
+over $S$ months and subtracts its trailing mean over a window of {{params.window}} months:
 
 $\mathrm{gap}_t = \bar y_t - \dfrac{1}{W}\sum_{k=0}^{W-1} \bar y_{t-k}, \qquad W = {{params.window}}$
+
+Growth uses $S = {{params.smooth}}$. Inflation uses $S = {{params.smooth_inflation}}$: a twelve-month
+mean of the monthly inflation rate is the annual rate, so the inflation gap compares inflation over the
+past year with its own average over the trailing window. Until October 2026 inflation was smoothed over
+three months like growth. That read recent momentum, and one negative CPI print (June 2026, after a
+spring spike) put the gap a standard deviation below trend while year-on-year inflation stood near
+3.4%. The annual rate leaves fewer one-month reversals; its cost is that it turns later.
 
 The trailing mean requires only sixty observations rather than a full window, so the earliest trends
 average as few as sixty months. The gap is then divided by an expanding-window standard deviation,
@@ -156,7 +164,7 @@ subtraction has done that — so the gap is a scale-free deviation from the trai
 more.
 
 The window was chosen on revision statistics, not on whether the current label looked right. The
-default trend is `smoothed_trailing` — the three-month moving average, then the trailing mean — and
+default trend is `smoothed_trailing` — the moving average, then the trailing mean — and
 the robustness grid compares it against trailing means and medians at several window lengths and
 against a recursive Hamilton regression, which has no window at all, scoring each on noise-to-signal
 ratio and sign agreement versus a two-sided comparator. The alternatives live in `trend.py` for that

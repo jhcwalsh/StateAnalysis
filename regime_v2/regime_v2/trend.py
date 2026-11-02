@@ -38,7 +38,7 @@ def trailing_median(y: pd.Series, window: int = 120, min_obs: int = 60) -> pd.Da
 
 
 def smoothed_trailing(y: pd.Series, smooth: int = 3, window: int = 120, min_obs: int = 60) -> pd.DataFrame:
-    """3m MA of a *rate* series minus its one-sided long-run mean (default)."""
+    """`smooth`-month MA of a *rate* series minus its one-sided long-run mean (default)."""
     y = y.dropna()
     sm = y.rolling(smooth, min_periods=1).mean()
     tr = sm.rolling(window, min_periods=min_obs).mean()

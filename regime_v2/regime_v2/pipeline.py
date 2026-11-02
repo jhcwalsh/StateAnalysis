@@ -15,7 +15,10 @@ from .factors import pca_factor_em
 from .regimes import HMMResult, fit_hmm4, quadrant_labels
 from .trend import make_gap
 
-DEFAULTS = dict(window=240, smooth=3, method="smoothed_trailing", theta=0.5,
+# smooth_inflation=12: the inflation diffusion is a monthly rate, so its 12-month mean is the
+# annual rate (adopted 2026-10-31; at 3 months one negative CPI print read as low inflation
+# while the year-on-year rate was well above its 20-year average).
+DEFAULTS = dict(window=240, smooth=3, smooth_inflation=12, method="smoothed_trailing", theta=0.5,
                 persistence=10.0, eps=0.5, seed=0, mask=COVID_MASK, k_outlier=10.0,
                 publication_lag_months=1)
 
@@ -38,10 +41,11 @@ class PipelineResult:
     params: dict
 
 
-def trend_kwargs(params: dict) -> dict:
+def trend_kwargs(params: dict, block: str = "growth") -> dict:
     """Keyword arguments for make_gap under the chosen method (window-less methods get none)."""
     if params["method"] == "smoothed_trailing":
-        return dict(window=params["window"], smooth=params["smooth"])
+        smooth = params["smooth_inflation"] if block == "inflation" else params["smooth"]
+        return dict(window=params["window"], smooth=smooth)
     if params["method"] in ("trailing_mean", "trailing_median"):
         return dict(window=params["window"])
     return {}
@@ -53,9 +57,8 @@ def run_pipeline(path: str, asof: str | None = None, loader=None, **overrides) -
     m = blocks["estimation_mask"]
     gf, gl = pca_factor_em(blocks["growth"], "INDPRO", m)
     pf, pl = pca_factor_em(blocks["inflation"], "CPIAUCSL", m)
-    trend_kw = trend_kwargs(params)
-    g_gap = make_gap(gf["factor"], params["method"], m, **trend_kw)
-    p_gap = make_gap(pf["diffusion"], params["method"], m, **trend_kw)
+    g_gap = make_gap(gf["factor"], params["method"], m, **trend_kwargs(params))
+    p_gap = make_gap(pf["diffusion"], params["method"], m, **trend_kwargs(params, "inflation"))
     G, P = g_gap["gap"].rename("growth_gap"), p_gap["gap"].rename("inflation_gap")
     n_ok = int(pd.concat([G, P], axis=1).dropna().shape[0])
     if n_ok < 60:
