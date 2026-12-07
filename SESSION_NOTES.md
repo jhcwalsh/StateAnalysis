@@ -24,11 +24,10 @@ Newest first. The project's running status lives in `status.md`; these are per-s
 - SSH to the Mini is `jameswalsh@JHCW-mini.local`; the default Windows username is refused.
 
 **Next**
-- `deploy states` to put the rounding fix below on the site (a restart is enough; no refresh).
 - The 2026-12 vintage in early January, handled by the daily job.
 - Also fixed (2026-12-07): a gap that rounds onto the band edge now prints extra decimals, so the
   line reads "+0.505 — above +0.50". New `publish.gap_text`, used in `app.py`; test in
-  `regime_v2/tests/test_publish.py`. Seen in a local browser against the 2026-11 run.
+  `regime_v2/tests/test_publish.py`. Deployed (`3407cc9`) and seen on the live site.
 
 ## 2026-11-02 — Inflation gap on the annual rate
 

@@ -102,11 +102,11 @@ Deployed 2026-12-06: the legend-frame fix, the annual-rate inflation gap and the
 (`f418c87` on the Mini), then a manual `VINTAGE=2026-11` refresh so the published run uses the new
 gap. Live and checked in a browser: 2026-10 reads Overheating (77%), inflation gap +0.50.
 
-1. **Deploy the gap-rounding fix** (`deploy states`; no refresh needed). A gap that rounds onto the
-   band edge now prints extra decimals ("+0.505 — above +0.50", `publish.gap_text`); the site
-   still shows "+0.50 — above +0.50" until then.
-2. The 2026-12 vintage in early January, handled by the daily job.
-3. Optional: fig 12's x-axis starts in 1957 though its data starts in 1999 (NBER shading sets the range).
+Also deployed 2026-12-07 (`3407cc9`): a gap that rounds onto the band edge prints extra decimals
+("+0.505 — above +0.50", `publish.gap_text`). Checked on the live site.
+
+1. The 2026-12 vintage in early January, handled by the daily job.
+2. Optional: fig 12's x-axis starts in 1957 though its data starts in 1999 (NBER shading sets the range).
 
 ## Decided
 
