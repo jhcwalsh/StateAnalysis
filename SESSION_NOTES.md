@@ -2,6 +2,31 @@
 
 Newest first. The project's running status lives in `status.md`; these are per-session notes.
 
+## 2026-12-06 — Annual-rate inflation gap deployed; site rebuilt on the 2026-11 vintage
+
+**Done**
+- Pushed `5a4ff4e` (annual-rate inflation gap) and `f418c87` (caption fix). The Mini was still on
+  `64bf1e8`, so the legend-frame fix `b611724` had never been deployed either. `deploy states` run
+  over SSH; the Mini is now on `f418c87`.
+- Ran 2026-11 locally into a scratch folder first (acceptance passed, no blocking failures), then
+  `VINTAGE=2026-11 refresh_states.sh` on the Mini: exit 0, published, comparator included.
+- Checked the live site in Chrome: Overheating for 2026-10 (77%), inflation gap +0.50, run 7 Dec
+  05:12 UTC, methodology line says inflation is 12-month.
+- `status.md` brought up to date. No code changed.
+
+**Why**
+- The daily job had already published 2026-11 on 2 Dec, but on the old 3-month gap (inflation gap
+  1.02, Overheating 67%). Same call on the new code; the gap halves to 0.50.
+
+**Broken / unsure**
+- The assessment line reads "Inflation gap +0.50 — above +0.50": the gap is 0.5045 against a 0.50
+  band, so the rounding makes it look like a tie.
+- SSH to the Mini is `jameswalsh@JHCW-mini.local`; the default Windows username is refused.
+
+**Next**
+- Show a third decimal (or say "just above") when a gap rounds to the band edge.
+- The 2026-12 vintage in early January, handled by the daily job.
+
 ## 2026-11-02 — Inflation gap on the annual rate
 
 **Done**
