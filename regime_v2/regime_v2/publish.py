@@ -131,6 +131,17 @@ def default_vintage(today: date | None = None) -> str:
     return f"{y:04d}-{m:02d}"
 
 
+def gap_text(gap: float, theta: float, decimals: int = 2, max_decimals: int = 4) -> str:
+    """A gap as the dashboard prints it beside its ±theta band. Two decimals, unless that would
+    round the gap onto the band edge (0.5045 against 0.50 printed `+0.50 — above +0.50`); then as
+    many more as it takes to tell them apart, up to `max_decimals`. A gap exactly on the edge is a
+    real tie and keeps two."""
+    dp = decimals
+    while dp < max_decimals and abs(gap) != theta and round(abs(gap), dp) == round(theta, dp):
+        dp += 1
+    return f"{gap:+.{dp}f}"
+
+
 def refresh_command(python, run_py, vintage, out_dir, figs_dir, returns_cache, vintage_archive=None) -> list[str]:
     """The engine command the dashboard's Refresh button runs. `vintage_archive` (the app passes
     REGIME_VINTAGE_ARCHIVE) adds the real-time-vintage comparator, as the scheduled refresh does."""

@@ -176,3 +176,14 @@ def test_redraw_doc_figures_restores_pngs_and_summary_key(published_dir):
 def test_redraw_doc_figures_refuses_an_empty_dir(tmp_path):
     with pytest.raises(P.PublishedMissing):
         P.redraw_doc_figures(tmp_path / "out", tmp_path / "figs")
+
+
+def test_gap_text_adds_decimals_only_when_rounding_would_tie_with_the_band():
+    """`+0.50 — above +0.50` reads as a tie: a gap that rounds onto the band edge shows more digits."""
+    from regime_v2.publish import gap_text
+    assert gap_text(0.5045226, 0.5) == "+0.505"      # the 2026-10 inflation gap that prompted this
+    assert gap_text(-0.4996, 0.5) == "-0.4996"      # inside the band, and still a tie at three
+    assert gap_text(0.0294, 0.5) == "+0.03"         # nowhere near the edge: two decimals as before
+    assert gap_text(1.0235, 0.5) == "+1.02"
+    assert gap_text(0.5, 0.5) == "+0.50"            # exactly on the edge is a true tie; say so
+    assert gap_text(0.50000001, 0.5) == "+0.5000"   # capped, not an endless tail

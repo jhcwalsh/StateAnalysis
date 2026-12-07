@@ -154,8 +154,10 @@ a1, a2 = st.columns(2)
 with a1:
     st.markdown(
         f"**Quadrant rule → {quad_pub.iloc[-1]}**\n\n"
-        f"- Growth gap **{cur['growth_gap']:+.2f}** — {_trigger(cur['growth_gap'], sign_g.iloc[-1], 'growth')}\n"
-        f"- Inflation gap **{cur['inflation_gap']:+.2f}** — {_trigger(cur['inflation_gap'], sign_p.iloc[-1], 'inflation')}\n"
+        f"- Growth gap **{publish.gap_text(cur['growth_gap'], theta_run)}** — "
+        f"{_trigger(cur['growth_gap'], sign_g.iloc[-1], 'growth')}\n"
+        f"- Inflation gap **{publish.gap_text(cur['inflation_gap'], theta_run)}** — "
+        f"{_trigger(cur['inflation_gap'], sign_p.iloc[-1], 'inflation')}\n"
         f"- Factor levels behind those gaps: growth **{lab.loc[ASOF, 'growth_factor']:+.2f}**, inflation "
         f"**{lab.loc[ASOF, 'inflation_factor']:+.2f}** — a gap is the level less its trailing "
         f"{S['params']['window']}-month one-sided trend; growth is {S['params']['smooth']}-month smoothed, "
